@@ -25,7 +25,15 @@ NOVA PAY fintech promo — **bitta self-contained HTML fayl**, 1920×1080 virtua
 - **Sinxron himoyalari:** drift watchdog (har 1s: audio vs `tl.time()` farqi >80ms bo'lsa qayta seek), `visibilitychange` (tab yashirinsa rAF muzlaydi → video+ovoz birga pauza, qaytganda birga davom), scrubber/pauza = ovoz ham to'xtaydi.
 - **Detallar:** `Math.random()` YO'Q (seedli `rndFactory`), linear easing yo'q (power4/expo/back/sine/power2.inOut faqat yordamchi), fade aynan 30.0s da tugaydi.
 
-### 1.3 QC natijalari (hamkor brauzerda tekshirildi)
+### 1.3 Fon (background) tizimi qo'shildi (2026-12-02, "orqa fonlar bilan ishlashni o'rgan")
+- **`CONFIG.background`** — 4 aurora blob (indigo/emerald/chmoviy radial-gradient, size/x/y), 4 ta akt-mood (indigo `a` / emerald `b` qanday kuchsizlikda bo'lishi).
+- **Qatlamlar (z):** `#bg` (bloklar + mood + dot-grid) → aktlar → `#grain` (SVG feTurbulence, opacity .05) → `#vignette` → `#fade`.
+- Blob drift: har biri 7.5s × yoyo × repeat 3 = **aynan 30s** — timeline uzunligi o'zgarmaydi.
+- Mood o'tishlari akt boshlanishida (5/13/22/27s) `sine.inOut` 1.2s bilan: act2 → indigo, act3 → emerald, act4 → indigo, act5 → balans.
+- Dot-grid: `radial-gradient` 1px nuqtalar + `mask-image` radial fade (GPU'ga yengil).
+- QC: t=9.2s da mood indigo 0.52 / emerald 0.2 ✓, blob 4 ta ✓, `tl.duration()` hali ham 30.0 ✓, skrinshot tasdiqlandi.
+
+### 1.4 QC natijalari (hamkor brauzerda tekshirildi)
 - `tl.duration()` = **30.0** aynan; boot holat: paused, t=0.
 - Ovoz buffer: 30.0s, 2 kanal; peak'lar: impact5s 0.93, finale27s 0.84, ding22s 0.40, taps13s 0.45, pad 0.43, fadeEnd 0.015 (fade ishlaydi).
 - Akt 3 vizual tasdiqlandi (glass pill'lar, gradient ikon tile'lar, timer/scrubber sinxron). Console xatosiz. GSAP + shriftlar CDN 200.
@@ -55,6 +63,8 @@ NOVA PAY fintech promo — **bitta self-contained HTML fayl**, 1920×1080 virtua
 5. **Sahifa oxiri:** fade aynan timeline oxiri (30.0s) da tugashi shart — `tl.duration()` tekshiriladi.
 6. **Tashqi resurslar:** faqat CDN (gsap) + Google Fonts; audio/video fayl yo'q — hammasi kod ichida.
 7. **Har bir yangi ish shu faylga yoziladi** — xato bo'lsa 2-bo'lim jadvalga.
+8. **Fon qatlamlari:** drift tween'lari `duration × (repeat+1) = 30s` qilib hisoblanadi — aks holda master timeline 30.0 dan uzayib ketadi.
+9. **Fon uchun `filter: blur()` ishlatilmasin** — katta radiusli `radial-gradient(... transparent 62%)` yetarli va GPU uchun arzon.
 
 ---
 
@@ -62,7 +72,7 @@ NOVA PAY fintech promo — **bitta self-contained HTML fayl**, 1920×1080 virtua
 
 | Fayl | Nima | Holat |
 |---|---|---|
-| [`nova-pay-promo.html`](nova-pay-promo.html) | NOVA PAY 30s promo (video+ovoz, self-contained) | ✅ TUGADI, QC o'tdi (2026-12-02) |
+| [`nova-pay-promo.html`](nova-pay-promo.html) | NOVA PAY 30s promo (video+ovoz+fon tizimi, self-contained) | ✅ TUGADI, QC o'tdi (2026-12-02) |
 | Lokal server | `python -m http.server 8791` → `http://127.0.0.1:8791/nova-pay-promo.html` | Sessiya uchun vaqtinchalik |
 
 ## 5. Keyingi qadamlar (taklif)

@@ -57,6 +57,22 @@ body{
   background:radial-gradient(1400px 900px at 50% 46%, transparent 58%, rgba(2,4,10,.55) 100%)}
 #fade{position:absolute;inset:0;background:#02040a;opacity:0;pointer-events:none;z-index:70}
 
+/* ============================ BACKGROUND SYSTEM ============================ */
+#bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+#bg-blobs{position:absolute;inset:0}
+.bg-blob{position:absolute;border-radius:50%;will-change:transform}
+#grid{position:absolute;inset:0;opacity:.5;
+  background-image:radial-gradient(rgba(255,255,255,.075) 1px, transparent 1.6px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(1250px 860px at 50% 44%, #000 26%, transparent 76%);
+  mask-image:radial-gradient(1250px 860px at 50% 44%, #000 26%, transparent 76%)}
+.mood{position:absolute;inset:0;opacity:.28}
+#mood-a{background:radial-gradient(950px 640px at 15% 10%, rgba(99,102,241,.38), transparent 62%)}
+#mood-b{background:radial-gradient(950px 640px at 85% 90%, rgba(16,185,129,.32), transparent 62%)}
+#grain{position:absolute;inset:0;z-index:55;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
+  background-size:160px 160px}
+
 /* ============================ ACT 1 ============================ */
 #ambient{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none}
 .orb{position:absolute;border-radius:50%;filter:blur(2px);
@@ -324,7 +340,16 @@ body.record #ctrl-hotspot{display:block}
       </div>
     </section>
 
+    <!-- BACKGROUND SYSTEM: aurora blobs + grid + act moods -->
+    <div id="bg">
+      <div id="bg-blobs"></div>
+      <div class="mood" id="mood-a"></div>
+      <div class="mood" id="mood-b"></div>
+      <div id="grid"></div>
+    </div>
+
     <div id="vignette"></div>
+    <div id="grain"></div>
     <div id="fade"></div>
   </div>
 </div>
@@ -392,6 +417,21 @@ const CONFIG = {
     spring: 'back.out(1.4)',
     counterDur: 2.5,
     sparkDur: 2.6,
+  },
+
+  background: {
+    blobs: [
+      { color: 'rgba(99,102,241,.17)',  x: '16%', y: '18%', size: 1250 },
+      { color: 'rgba(16,185,129,.14)',  x: '80%', y: '82%', size: 1150 },
+      { color: 'rgba(64,86,255,.10)',   x: '64%', y: '14%', size: 900  },
+      { color: 'rgba(16,185,129,.09)',  x: '22%', y: '86%', size: 850  },
+    ],
+    moods: [   // act start → indigo(a)/emerald(b) mood strengths
+      { t: 5,  a: 0.52, b: 0.20 },
+      { t: 13, a: 0.22, b: 0.52 },
+      { t: 22, a: 0.48, b: 0.30 },
+      { t: 27, a: 0.28, b: 0.28 },
+    ],
   },
 };
 
@@ -494,6 +534,26 @@ tl.from('.kicker', { opacity: 0, y: 18, duration: 0.7 }, A1[0] + 0.35);
 tl.from('.hook .line-inner', { yPercent: 118, duration: 1.05, ease: M.soft, stagger: 0.16 }, A1[0] + 0.55);
 tl.to('.hook', { y: -90, opacity: 0, filter: 'blur(10px)', duration: 0.7, ease: 'power3.in' }, A1[1] - 0.68);
 tl.set('#act1', { autoAlpha: 0 }, A1[1]);
+
+/* ============ BACKGROUND SYSTEM — aurora blobs + act moods ============ */
+tl.from('#bg', { opacity: 0, duration: 1.4, ease: 'power2.out' }, 0);
+CONFIG.background.blobs.forEach((b, i) => {
+  const d = document.createElement('div');
+  d.className = 'bg-blob'; d.id = 'blob' + i;
+  d.style.cssText = `left:${b.x};top:${b.y};width:${b.size}px;height:${b.size}px;`
+    + `margin:${-b.size / 2}px 0 0 ${-b.size / 2}px;`
+    + `background:radial-gradient(circle, ${b.color}, transparent 62%)`;
+  document.getElementById('bg-blobs').appendChild(d);
+  /* 4 yoyo cycles × 7.5s = exactly 30s — timeline uzunligi o'zgarmaydi */
+  tl.to(d, {
+    x: (i % 2 ? -1 : 1) * (60 + i * 26), y: (i % 2 ? 1 : -1) * (42 + i * 18),
+    duration: 7.5, yoyo: true, repeat: 3, ease: 'sine.inOut',
+  }, 0);
+});
+CONFIG.background.moods.forEach(m => {
+  tl.to('#mood-a', { opacity: m.a, duration: 1.2, ease: 'sine.inOut' }, m.t);
+  tl.to('#mood-b', { opacity: m.b, duration: 1.2, ease: 'sine.inOut' }, m.t);
+});
 
 /* ambient orb drift — 4 yoyo cycles × 7.5s = exactly 30s */
 [0, 1, 2, 3, 4, 5].forEach(i => {
