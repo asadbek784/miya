@@ -1,6 +1,7 @@
 # MIYA — TEYNEX Motion Studio bilim bazasi
 
 > Yangilangan: 2026-12-02
+> **To'liq arxiv (2026-12-01 master-memory, 666 qator):** [`MIYA-MASTER.md`](MIYA-MASTER.md) — barcha bilim, artefakt, shablon, xatolar
 > Batafsil katalog: `D:\TEYNEX\MotionStudio\ArtifactVault\INDEX.md`
 > Litsenziyalar: `ArtifactVault\LICENSE_REPORT.md` | Manbalar: `ArtifactVault\SOURCES.md`
 > **Muhim:** `App` ga o'zgartirish FAQAT foydalanuvchi tasdiqidan keyin.
