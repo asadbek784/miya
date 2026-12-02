@@ -84,3 +84,23 @@ NOVA PAY fintech promo — **bitta self-contained HTML fayl**, 1920×1080 virtua
 ---
 
 *Oxirgi yangilanish: 2026-12-02 · nova-pay-promo.html (video+ovoz) tugadi, QC o'tdi*
+
+---
+
+## 6. MP4 render (2026-12-02, sessiya 2)
+
+- **Haqiqiy video yaratildi:** `renders/nova-pay-promo-1920x1080-60fps.mp4` (gitignored, lokal) — 1920×1080, 60 fps, 30.02 s, H.264 (CRF16, yuv420p, faststart) + AAC 48 kHz stereo, 13.9 MB.
+- **Render skripti:** [`tools/render-nova-pay.mjs`](tools/render-nova-pay.mjs) — headless Chromium, har kadrda `tl.time(i/60)` + JPEG q100 → ffmpeg pipe; audio sahifadagi `OfflineAudioContext` buferidan (s16le) olinadi.
+- **QC:** duration 30.0 ✓, 1800 kadr ✓, audio mean −14.7 dB / max −0.7 dB (sokin emas) ✓, t=9s karta+balans ✓, t=24s toast'lar ✓.
+
+### 6.1 Xatolar va yechimlar (sessiya 2)
+| # | Xato | Sabab | Yechim |
+|---|---|---|---|
+| 8 | `waitForFunction` 180s timeout | Qaytarilgan GSAP timeline obyekti serializatsiya qilinmadi | Predikat `!!(...)` boolean qaytaradi |
+| 9 | `page.evaluate(tl.time)` osilib qoladi | `tl.time()` timeline qaytaradi → circular | `t => { window.__tl.time(t); }` (qaytarmaydi) |
+| 10 | PNG screenshot ~2 s/kadr (1800 kadr ≈ 1 soat) | PNG siqish sekin | JPEG q100 (~0.15 s/kadr), render ~5 min |
+| 11 | Render `frame 0` dan keyin ko'rinmadi | #9 bilan bir xil sabab | #9 tuzatildi |
+
+### 6.2 Keyingi ish (taklif)
+- Ovozli voiceover (TTS) — hozircha mix instrumental.
+- Ko'p shablon/variant: ArtifactVault'dagi Remotion/GitHub manbalaridan tanlab, har biri alohida tekshiruv bilan.
