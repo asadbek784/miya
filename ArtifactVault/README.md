@@ -1,5 +1,7 @@
 # TEYNEX Artifact Vault
 
+> 📂 **Birinchi ochganlar uchun: [`START-HERE.md`](START-HERE.md) ga qarang** — qaysi papkada nima bor, videolarni qanday ochish, kodni qanday ishga tushirish.
+
 TEYNEX Motion Studio uchun tekshirilgan ochiq manbali motion/3D/shader/video resurslar bazasi.
 Maqsad: har safar animatsiyani noldan yozish shart bo'lmasin — agent tayyor, tekshirilgan
 komponentlar, sahnalar, transitionlar, 3D resurslar va motion presetlardan foydalansin.
