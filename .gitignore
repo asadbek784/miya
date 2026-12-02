@@ -21,6 +21,7 @@ node_modules/
 
 # _sources — tashqi repo clone'lari (SOURCES.md bo'yicha qayta olinadi)
 _sources/
+/ArtifactVault/_sources/
 
 # Tizim fayllari
 Thumbs.db
