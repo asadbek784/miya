@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA PAY — 30s Motion Promo (1920×1080 · 60fps)</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   NOVA PAY — 30s motion promo
+   Virtual stage: 1920×1080, scaled to fit viewport via transform.
+   All content/timings driven by CONFIG (top of the script below).
+   ============================================================ */
+:root{
+  --bg:#060913;
+  --emerald:#10B981;
+  --indigo:#6366F1;
+  --white:#FFFFFF;
+  --ink:#EEF2FF;
+  --dim:rgba(233,238,255,.55);
+  --glass:rgba(255,255,255,.055);
+  --glass-line:rgba(255,255,255,.11);
+  --radius:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter','Plus Jakarta Sans',system-ui,Arial,sans-serif;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* ---------- Virtual 1920×1080 stage ---------- */
+#viewport{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+#stage{
+  position:absolute;left:50%;top:50%;
+  width:1920px;height:1080px;
+  transform-origin:center center;
+  background:
+    radial-gradient(1200px 700px at 72% 18%, rgba(99,102,241,.10), transparent 60%),
+    radial-gradient(1000px 640px at 22% 85%, rgba(16,185,129,.08), transparent 62%),
+    var(--bg);
+  will-change:transform;
+}
+
+/* Acts: hidden until the master timeline enables them */
+.act{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden}
+
+#vignette{position:absolute;inset:0;pointer-events:none;z-index:60;
+  background:radial-gradient(1400px 900px at 50% 46%, transparent 58%, rgba(2,4,10,.55) 100%)}
+#fade{position:absolute;inset:0;background:#02040a;opacity:0;pointer-events:none;z-index:70}
+
+/* ============================ ACT 1 ============================ */
+#ambient{position:absolute;inset:0;z-index:1;opacity:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.9), var(--emerald) 45%, transparent 72%);
+  opacity:.5;box-shadow:0 0 34px rgba(16,185,129,.55)}
+.orb.indigo{background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), var(--indigo) 45%, transparent 72%);
+  box-shadow:0 0 34px rgba(99,102,241,.55)}
+
+.wave{position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;
+  border-radius:50%;border:1.5px solid rgba(16,185,129,.5);
+  box-shadow:0 0 40px rgba(16,185,129,.25), inset 0 0 40px rgba(16,185,129,.12)}
+
+#act1 .kicker{
+  position:absolute;left:50%;top:268px;transform:translateX(-50%);
+  font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;
+  letter-spacing:.55em;color:var(--emerald);opacity:.9;white-space:nowrap}
+.hook{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;z-index:5}
+.hook .line{display:block;overflow:hidden;padding:.06em 0}
+.hook .line-inner{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
+  font-size:158px;line-height:1.04;letter-spacing:-.03em;color:var(--white)}
+.hook .line:nth-child(2) .line-inner{
+  background:linear-gradient(92deg,var(--white) 10%, var(--emerald) 60%, var(--indigo) 105%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* ============================ ACT 2 ============================ */
+#act2{gap:110px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.blob.b1{width:640px;height:640px;left:16%;top:20%;
+  background:radial-gradient(circle, rgba(99,102,241,.35), transparent 65%)}
+.blob.b2{width:560px;height:560px;right:14%;bottom:12%;
+  background:radial-gradient(circle, rgba(16,185,129,.30), transparent 65%)}
+
+.card-glow{position:absolute;left:290px;top:300px;width:760px;height:520px;
+  background:radial-gradient(closest-side, rgba(99,102,241,.34), rgba(16,185,129,.14) 55%, transparent 75%);
+  filter:blur(26px);pointer-events:none}
+
+.card-wrap{position:relative;z-index:4}
+.card-3d{transform-style:preserve-3d;perspective:1400px}
+.card{
+  position:relative;width:470px;height:282px;border-radius:28px;overflow:hidden;
+  transform-style:preserve-3d;
+  background:
+    linear-gradient(135deg,#0e1332 0%, #131c44 34%, #0c2530 72%, #0a1c26 100%);
+  border:1px solid rgba(255,255,255,.14);
+  box-shadow:
+    0 40px 90px rgba(0,0,0,.6),
+    0 8px 28px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -1px 0 rgba(16,185,129,.18);
+}
+/* diagonal specular sweep band */
+.sheen{position:absolute;top:-20%;bottom:-20%;left:-38%;width:46%;
+  background:linear-gradient(100deg, transparent 30%, rgba(255,255,255,.34) 50%, transparent 70%);
+  transform:translateX(-120%) rotate(6deg);pointer-events:none;mix-blend-mode:screen}
+.card::after{content:'';position:absolute;inset:0;border-radius:28px;pointer-events:none;
+  background:linear-gradient(120deg, rgba(255,255,255,.10) 0%, transparent 26%, transparent 74%, rgba(255,255,255,.06) 100%)}
+.card-top{position:absolute;left:34px;top:28px;right:34px;display:flex;justify-content:space-between;align-items:center}
+.card-brand{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:21px;letter-spacing:.22em;color:var(--white)}
+.card-brand span{color:var(--emerald)}
+.contactless{width:30px;height:30px;color:rgba(255,255,255,.85)}
+.chip{position:absolute;left:36px;top:74px;width:52px;height:40px;border-radius:9px;
+  background:linear-gradient(135deg,#e8ecf5,#aab4c8 60%,#7d879c);
+  box-shadow:inset 0 0 0 1.5px rgba(20,26,40,.35), inset 0 -6px 10px rgba(20,26,40,.18)}
+.chip::before{content:'';position:absolute;left:0;right:0;top:12px;height:2px;background:rgba(20,26,40,.4);
+  box-shadow:0 7px 0 rgba(20,26,40,.4), 0 14px 0 rgba(20,26,40,.4)}
+.card-num{position:absolute;left:36px;top:140px;font-family:'JetBrains Mono',monospace;font-weight:700;
+  font-size:29px;letter-spacing:.14em;color:#f4f7ff;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.card-bottom{position:absolute;left:36px;right:36px;bottom:24px;display:flex;justify-content:space-between;align-items:flex-end}
+.card-holder .lbl,.card-exp .lbl{font-size:11px;letter-spacing:.24em;color:rgba(233,238,255,.45);display:block;margin-bottom:5px}
+.card-holder .val,.card-exp .val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:#e9eeff;letter-spacing:.08em}
+.card-net{display:flex}
+.card-net i{width:34px;height:34px;border-radius:50%;display:block;opacity:.92}
+.card-net i:first-child{background:var(--emerald)}
+.card-net i:last-child{background:var(--indigo);margin-left:-14px;mix-blend-mode:screen}
+
+.balance-widget{position:relative;z-index:4;width:420px;border-radius:var(--radius);
+  background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border:1px solid var(--glass-line);
+  box-shadow:0 30px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.14);
+  padding:34px 36px 30px}
+.bw-label{font-size:13px;font-weight:600;letter-spacing:.32em;color:var(--dim)}
+.bw-value{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:58px;color:var(--white);
+  font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin:12px 0 6px;white-space:nowrap}
+.bw-delta{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--emerald);
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:999px;padding:7px 14px;margin-bottom:22px}
+.bw-delta svg{width:14px;height:14px}
+#spark{display:block;width:100%;height:96px;overflow:visible}
+#spark .line{fill:none;stroke:url(#sparkGrad);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#spark .area{fill:url(#sparkFill);opacity:.5}
+
+/* ============================ ACT 3 ============================ */
+#act3{flex-direction:column;gap:30px}
+.feat{display:flex;align-items:center;gap:26px;width:660px;padding:24px 30px;border-radius:22px;
+  background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--glass-line);
+  box-shadow:0 22px 50px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.12)}
+.feat .tile{width:64px;height:64px;border-radius:18px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+  color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.25)}
+.feat:nth-child(1) .tile{background:linear-gradient(135deg,var(--emerald),#067d5a)}
+.feat:nth-child(2) .tile{background:linear-gradient(135deg,var(--indigo),#3f3dbd)}
+.feat:nth-child(3) .tile{background:linear-gradient(135deg,#22d3ee,var(--emerald))}
+.feat .tile svg{width:30px;height:30px}
+.feat h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:27px;color:var(--white);letter-spacing:-.01em}
+.feat p{font-size:17px;color:var(--dim);margin-top:5px}
+
+/* ============================ ACT 4 ============================ */
+#act4{flex-direction:column;gap:26px}
+.toast{display:flex;align-items:center;gap:22px;width:600px;padding:20px 26px;border-radius:20px;
+  background:rgba(13,18,34,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.1)}
+.toast .tico{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.toast-1 .tico{background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);color:var(--emerald)}
+.toast-2 .tico{background:rgba(99,102,241,.16);border:1px solid rgba(99,102,241,.5);color:#a5b4fc}
+.toast .tico svg{width:26px;height:26px}
+.toast h4{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:24px;color:var(--white);letter-spacing:-.01em}
+.toast p{font-size:15px;color:var(--dim);margin-top:4px}
+.toast .tick{margin-left:auto;font-size:12px;color:var(--dim)}
+
+/* ============================ ACT 5 ============================ */
+#act5{flex-direction:column;gap:0}
+#converge{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;
+  border:1.5px solid rgba(99,102,241,.55);pointer-events:none}
+.finale-mark{position:relative;width:190px;height:190px;display:flex;align-items:center;justify-content:center}
+#logo-ring{position:absolute;inset:0;overflow:visible}
+.finale-logo{position:relative;width:110px;height:110px;border-radius:30px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#101736,#0b1a24);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 24px 70px rgba(0,0,0,.55), 0 0 60px rgba(16,185,129,.20), inset 0 1px 0 rgba(255,255,255,.18)}
+.finale-logo svg{width:62px;height:62px}
+.finale-word{margin-top:34px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:96px;
+  letter-spacing:.28em;color:var(--white);text-indent:.28em;white-space:nowrap}
+.finale-tag{margin-top:14px;font-size:29px;font-weight:500;color:var(--dim);letter-spacing:.02em}
+.finale-rule{width:120px;height:2px;margin:26px 0 24px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--emerald),transparent)}
+.finale-cta{display:inline-flex;align-items:center;gap:12px;padding:16px 34px;border-radius:999px;
+  background:linear-gradient(135deg,var(--emerald),#0b9e6f);color:#04120c;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;
+  box-shadow:0 18px 44px rgba(16,185,129,.35), inset 0 1px 0 rgba(255,255,255,.35)}
+.finale-cta svg{width:19px;height:19px}
+
+/* ============================ Controls ============================ */
+#controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:16px;
+  background:rgba(10,14,26,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 14px 40px rgba(0,0,0,.5);
+  transition:opacity .3s ease;user-select:none}
+body.record #controls{opacity:0;pointer-events:none}
+body.record #controls.peek{opacity:1;pointer-events:auto}
+#ctrl-hotspot{position:fixed;left:0;right:0;bottom:0;height:46px;z-index:99;display:none}
+body.record #ctrl-hotspot{display:block}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:8px;height:40px;min-width:40px;
+  padding:0 12px;border-radius:11px;border:1px solid rgba(255,255,255,.12);cursor:pointer;
+  background:rgba(255,255,255,.06);color:var(--ink);font-size:12.5px;font-weight:600;
+  font-family:'Inter',sans-serif;transition:background .2s ease,border-color .2s ease}
+.cbtn:hover{background:rgba(255,255,255,.13);border-color:rgba(16,185,129,.4)}
+.cbtn svg{width:17px;height:17px;fill:currentColor}
+.cbtn.hidden{display:none}
+#time{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--dim);
+  min-width:104px;text-align:center;font-variant-numeric:tabular-nums}
+#scrub{flex:0 0 260px;height:6px;appearance:none;-webkit-appearance:none;border-radius:4px;outline:none;cursor:pointer;
+  background:linear-gradient(90deg,var(--emerald) 0%, rgba(255,255,255,.15) 0%)}
+#scrub::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--white);border:2.5px solid var(--emerald);box-shadow:0 2px 8px rgba(0,0,0,.5);cursor:pointer}
+#scrub::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--white);border:2.5px solid var(--emerald);cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="viewport">
+  <div id="stage">
+
+    <!-- ambient floating orbs (whole video) -->
+    <div id="ambient"></div>
+
+    <!-- ACT 1 · 0–5s — kinetic hook -->
+    <section class="act" id="act1">
+      <div class="wave"></div><div class="wave"></div><div class="wave"></div>
+      <div class="kicker">NEXT-GEN BANKING · 2026</div>
+      <h1 class="hook"></h1>
+    </section>
+
+    <!-- ACT 2 · 5–13s — virtual card + live balance -->
+    <section class="act" id="act2">
+      <div class="blob b1"></div><div class="blob b2"></div>
+      <div class="card-glow"></div>
+      <div class="card-wrap">
+        <div class="card-3d">
+          <div class="card">
+            <div class="sheen"></div>
+            <div class="card-top">
+              <div class="card-brand">NOVA <span>PAY</span></div>
+              <svg class="contactless" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M6 9c1.5 1 2.5 2 2.5 3S7.5 14 6 15"/><path d="M10 7c2.2 1.6 3.6 3.2 3.6 5s-1.4 3.4-3.6 5"/>
+                <path d="M14 5c3 2.2 5 4.4 5 7s-2 4.8-5 7"/>
+              </svg>
+            </div>
+            <div class="chip"></div>
+            <div class="card-num">5241&nbsp;&nbsp;8827&nbsp;&nbsp;9046&nbsp;&nbsp;3351</div>
+            <div class="card-bottom">
+              <div class="card-holder"><span class="lbl">CARD HOLDER</span><span class="val">S. KARIMOV</span></div>
+              <div class="card-exp"><span class="lbl">VALID THRU</span><span class="val">12/29</span></div>
+              <div class="card-net"><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="balance-widget">
+        <div class="bw-label">TOTAL BALANCE</div>
+        <div class="bw-value" id="balance-num">$0.00</div>
+        <div class="bw-delta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/></svg>
+          +12.4% this week
+        </div>
+        <svg id="spark" viewBox="0 0 360 96">
+          <defs>
+            <linearGradient id="sparkGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#6366F1"/>
+            </linearGradient>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#10B981" stop-opacity=".28"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="area" d="M4,80 C40,76 68,70 96,64 C124,58 142,62 168,52 C196,42 218,46 246,33 C274,21 302,24 330,12 L356,7 L356,96 L4,96 Z"/>
+          <path class="line" d="M4,80 C40,76 68,70 96,64 C124,58 142,62 168,52 C196,42 218,46 246,33 C274,21 302,24 330,12 L356,7"/>
+          <circle id="spark-dot" cx="356" cy="7" r="6.5" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ACT 3 · 13–22s — core features -->
+    <section class="act" id="act3"></section>
+
+    <!-- ACT 4 · 22–27s — instant transaction proof -->
+    <section class="act" id="act4"></section>
+
+    <!-- ACT 5 · 27–30s — brand finale -->
+    <section class="act" id="act5">
+      <div id="converge"></div>
+      <div class="finale-mark">
+        <svg id="logo-ring" viewBox="0 0 190 190">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#6366F1"/>
+            </linearGradient>
+          </defs>
+          <circle id="logo-ring-c" cx="95" cy="95" r="88" fill="none" stroke="url(#ringGrad)" stroke-width="2" opacity=".8"/>
+        </svg>
+        <div class="finale-logo">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="markGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#6366F1"/><stop offset="1" stop-color="#10B981"/>
+              </linearGradient>
+            </defs>
+            <path d="M34 92 V34 L86 92 V30" fill="none" stroke="url(#markGrad)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="finale-word">NOVA&nbsp;PAY</div>
+      <div class="finale-tag">Your Future. Instant.</div>
+      <div class="finale-rule"></div>
+      <div class="finale-cta">DOWNLOAD THE APP
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg>
+      </div>
+    </section>
+
+    <div id="vignette"></div>
+    <div id="fade"></div>
+  </div>
+</div>
+
+<!-- control bar -->
+<div id="controls">
+  <button id="btn-play" class="cbtn" aria-label="Play / Pause">
+    <svg id="ic-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>
+    <svg id="ic-pause" viewBox="0 0 24 24" class="hidden"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg>
+  </button>
+  <button id="btn-replay" class="cbtn" aria-label="Replay">
+    <svg viewBox="0 0 24 24"><path d="M12 5V1.8L6.8 7 12 12.2V9a5.5 5.5 0 1 1-5.5 5.5H4A8 8 0 1 0 12 5z"/></svg>
+  </button>
+  <button id="btn-mute" class="cbtn" aria-label="Mute / Unmute">
+    <svg id="ic-vol" viewBox="0 0 24 24"><path d="M3 9.5v5h3.6L11 18.6V5.4L6.6 9.5z"/><path d="M14.5 8.6a4.4 4.4 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.8 6.4a7.4 7.4 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <svg id="ic-mute" viewBox="0 0 24 24" class="hidden"><path d="M3 9.5v5h3.6L11 18.6V5.4L6.6 9.5z"/><path d="M15 9.5l5 5M20 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  </button>
+  <div id="time">00:00 / 00:30</div>
+  <input id="scrub" type="range" min="0" max="300" step="0.1" value="0" aria-label="Timeline scrubber">
+  <button id="btn-hide" class="cbtn">Hide Controls (Record Mode)</button>
+</div>
+<div id="ctrl-hotspot"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+/* ============================================================
+   CONFIG — every editable text, color, number and scene timing.
+   ============================================================ */
+const CONFIG = {
+  brand: { name: 'NOVA PAY', tagline: 'Your Future. Instant.', cta: 'DOWNLOAD THE APP' },
+
+  colors: {
+    bg: '#060913',
+    emerald: '#10B981',
+    indigo: '#6366F1',
+    white: '#FFFFFF',
+  },
+
+  scenes: {                       // seconds
+    act1: [0, 5],                 // kinetic hook
+    act2: [5, 13],                // virtual card + live balance
+    act3: [13, 22],               // core features (stagger 0.3s)
+    act4: [22, 27],               // transaction toasts
+    act5: [27, 30],               // brand finale + CTA
+  },
+
+  texts: {
+    kicker: 'NEXT-GEN BANKING · 2026',
+    hookLines: ['MONEY,', 'REIMAGINED.'],
+    balance: { label: 'TOTAL BALANCE', value: 24850, delta: '+12.4% this week' },
+    features: [
+      { icon: 'transfer',  title: 'Zero-Fee Transfers', desc: 'Instant global payments in 0.2s' },
+      { icon: 'analytics', title: 'Smart Analytics',    desc: 'Real-time AI spending insights' },
+      { icon: 'vault',     title: 'Vault Security',     desc: 'Biometric & encrypted protection' },
+    ],
+    toasts: [
+      { icon: 'received', title: '+$1,250.00 Received', sub: 'From Nova·Global — just now', meta: '12:41' },
+      { icon: 'check',    title: 'Payment Sent ✓',      sub: 'To @designhub — fee $0.00', meta: '12:43' },
+    ],
+  },
+
+  motion: {
+    primary: 'power4.out',
+    soft: 'expo.out',
+    spring: 'back.out(1.4)',
+    counterDur: 2.5,
+    sparkDur: 2.6,
+  },
+};
+
+/* ============================================================
+   Boot — apply palette, build DOM from CONFIG, master timeline.
+   ============================================================ */
+const rootStyle = document.documentElement.style;
+rootStyle.setProperty('--bg', CONFIG.colors.bg);
+rootStyle.setProperty('--emerald', CONFIG.colors.emerald);
+rootStyle.setProperty('--indigo', CONFIG.colors.indigo);
+
+const ICONS = {
+  transfer:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13m0 0-3.5-3.5M17 8l-3.5 3.5"/><path d="M20 16H7m0 0 3.5 3.5M7 16l3.5-3.5"/></svg>',
+  analytics: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-9"/><path d="M12 20V5"/><path d="M19 20v-6"/></svg>',
+  vault:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.9-3.4 7.9-7 8.8-3.6-.9-7-3.9-7-8.8V6l7-3z"/><path d="M9.4 12.1l1.9 1.9 3.6-3.7"/></svg>',
+  received:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v11m0 0 4.5-4.5M12 16l-4.5-4.5"/><path d="M5 20h14"/></svg>',
+  check:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>',
+};
+
+/* --- build hook lines --- */
+const hook = document.querySelector('.hook');
+hook.innerHTML = CONFIG.texts.hookLines
+  .map(l => `<span class="line"><span class="line-inner">${l}</span></span>`).join('');
+document.querySelector('#act1 .kicker').textContent = CONFIG.texts.kicker;
+
+/* --- build ambient orbs --- */
+const ambient = document.getElementById('ambient');
+const ORBS = [
+  { x: 240,  y: 210, s: 10 }, { x: 1620, y: 170, s: 14, indigo: true },
+  { x: 340,  y: 860, s: 16, indigo: true }, { x: 1560, y: 830, s: 9 },
+  { x: 980,  y: 130, s: 7 }, { x: 860,  y: 950, s: 12 },
+];
+ambient.innerHTML = ORBS.map((o, i) =>
+  `<div class="orb${o.indigo ? ' indigo' : ''}" id="orb${i}"
+        style="left:${o.x}px;top:${o.y}px;width:${o.s * 2}px;height:${o.s * 2}px"></div>`).join('');
+
+/* --- build feature pills --- */
+const act3 = document.getElementById('act3');
+act3.innerHTML = CONFIG.texts.features.map(f => `
+  <div class="feat">
+    <div class="tile">${ICONS[f.icon]}</div>
+    <div><h3>${f.title}</h3><p>${f.desc}</p></div>
+  </div>`).join('');
+
+/* --- build toasts --- */
+const act4 = document.getElementById('act4');
+act4.innerHTML = CONFIG.texts.toasts.map((t, i) => `
+  <div class="toast toast-${i + 1}">
+    <div class="tico">${ICONS[t.icon]}</div>
+    <div><h4>${t.title}</h4><p>${t.sub}</p></div>
+    <div class="tick">${t.meta}</div>
+  </div>`).join('');
+
+/* --- finale texts --- */
+document.querySelector('.finale-tag').textContent = CONFIG.brand.tagline;
+document.querySelector('.finale-cta').firstChild.textContent = CONFIG.brand.cta + ' ';
+
+/* --- stage scaling (1920×1080 → fit viewport) --- */
+const stage = document.getElementById('stage');
+function fitStage() {
+  const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+  stage.style.transform = `translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize', fitStage, { passive: true });
+fitStage();
+
+/* ============================================================
+   MASTER TIMELINE — exactly 30.0s
+   ============================================================ */
+const S = CONFIG.scenes;
+const A1 = S.act1, A2 = S.act2, A3 = S.act3, A4 = S.act4, A5 = S.act5;
+const M = CONFIG.motion;
+
+const balanceNum = document.getElementById('balance-num');
+const sparkPath  = document.querySelector('#spark .line');
+const SPARK_LEN  = sparkPath.getTotalLength();
+const ringC      = document.getElementById('logo-ring-c');
+const RING_LEN   = ringC.getTotalLength();
+const bal        = { v: 0 };
+const fmtMoney   = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+gsap.set(sparkPath, { strokeDasharray: SPARK_LEN, strokeDashoffset: SPARK_LEN });
+gsap.set(ringC,    { strokeDasharray: RING_LEN,  strokeDashoffset: RING_LEN });
+gsap.set('.sheen', { xPercent: -120 });
+
+const tl = gsap.timeline({
+  paused: true,
+  defaults: { ease: M.primary },
+  onUpdate: syncUI,
+  onComplete: () => { setPlayIcon(false); stopAudio(); },
+});
+
+/* ============ ACT 1 — kinetic hook (0 → 5s) ============ */
+tl.set('#act1', { autoAlpha: 1 }, 0);
+tl.from('#ambient', { opacity: 0, duration: 1.2, ease: 'power2.out' }, 0);
+tl.from('.orb', { scale: 0, opacity: 0, duration: 1.4, ease: M.soft, stagger: 0.12 }, A1[0] + 0.1);
+tl.fromTo('.wave', { scale: 0.12, opacity: 0.55 },
+  { scale: 19, opacity: 0, duration: 4.6, ease: 'power2.out', stagger: 0.85 }, A1[0] + 0.15);
+tl.from('.kicker', { opacity: 0, y: 18, duration: 0.7 }, A1[0] + 0.35);
+tl.from('.hook .line-inner', { yPercent: 118, duration: 1.05, ease: M.soft, stagger: 0.16 }, A1[0] + 0.55);
+tl.to('.hook', { y: -90, opacity: 0, filter: 'blur(10px)', duration: 0.7, ease: 'power3.in' }, A1[1] - 0.68);
+tl.set('#act1', { autoAlpha: 0 }, A1[1]);
+
+/* ambient orb drift — 4 yoyo cycles × 7.5s = exactly 30s */
+[0, 1, 2, 3, 4, 5].forEach(i => {
+  tl.to(`#orb${i}`, {
+    x: (i % 2 ? -1 : 1) * (34 + i * 9), y: (i % 3 ? 1 : -1) * (22 + i * 7),
+    duration: 7.5, yoyo: true, repeat: 3, ease: 'sine.inOut',
+  }, 0);
+});
+
+/* ============ ACT 2 — card + balance (5 → 13s) ============ */
+tl.set('#act2', { autoAlpha: 1 }, A2[0]);
+tl.from('.card-glow', { opacity: 0, scale: 0.55, duration: 1.2, ease: M.soft }, A2[0] + 0.1);
+tl.from('.card-wrap', { opacity: 0, x: -100, duration: 1, ease: M.primary }, A2[0] + 0.15);
+tl.fromTo('.card-3d', { rotateY: -78, rotateX: 16, y: 40 },
+  { rotateY: -13, rotateX: 7, y: 0, duration: 1.9, ease: M.soft }, A2[0] + 0.15);
+tl.fromTo('.sheen', { xPercent: -120 }, { xPercent: 330, duration: 1.5, ease: 'power2.inOut' }, A2[0] + 0.95);
+tl.fromTo('.sheen', { xPercent: -120 }, { xPercent: 330, duration: 1.5, ease: 'power2.inOut' }, A2[0] + 4.3);
+tl.from('.balance-widget', { opacity: 0, x: 100, duration: 1, ease: M.primary }, A2[0] + 0.55);
+tl.from('.bw-label', { opacity: 0, y: 14, duration: 0.5 }, A2[0] + 0.8);
+tl.to(bal, {
+  v: CONFIG.texts.balance.value, duration: M.counterDur, ease: 'power3.inOut',
+  onUpdate: () => { balanceNum.textContent = fmtMoney(bal.v); },
+}, A2[0] + 0.85);
+tl.fromTo(sparkPath, { strokeDashoffset: SPARK_LEN },
+  { strokeDashoffset: 0, duration: M.sparkDur, ease: 'power2.inOut' }, A2[0] + 1.0);
+tl.from('#spark-dot', { scale: 0, opacity: 0, duration: 0.4, ease: 'back.out(2.2)', transformOrigin: 'center' }, A2[0] + 3.7);
+tl.from('.bw-delta', { opacity: 0, y: 10, duration: 0.5, ease: M.spring }, A2[0] + 3.5);
+tl.to('.card-3d', { y: -14, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: 2 }, A2[0] + 2.2);
+tl.to('.card-wrap', { x: -80, opacity: 0, duration: 0.6, ease: 'power3.in' }, A2[1] - 0.62);
+tl.to('.balance-widget', { x: 80, opacity: 0, duration: 0.6, ease: 'power3.in' }, A2[1] - 0.58);
+tl.set('#act2', { autoAlpha: 0 }, A2[1]);
+
+/* ============ ACT 3 — features (13 → 22s) ============ */
+tl.set('#act3', { autoAlpha: 1 }, A3[0]);
+tl.from('.feat', { opacity: 0, y: 74, scale: 0.88, duration: 0.85, ease: M.spring, stagger: 0.3 }, A3[0] + 0.15);
+tl.to('.feat', { y: '+=16', duration: 0.95, ease: 'sine.inOut', yoyo: true, repeat: 4, stagger: 0.12 }, A3[0] + 1.35);
+tl.to('.feat', { opacity: 0, y: -58, scale: 0.92, filter: 'blur(8px)', duration: 0.55, ease: 'power3.in', stagger: 0.08 }, A3[1] - 0.75);
+tl.set('#act3', { autoAlpha: 0 }, A3[1]);
+
+/* ============ ACT 4 — transaction toasts (22 → 27s) ============ */
+tl.set('#act4', { autoAlpha: 1 }, A4[0]);
+tl.fromTo('.toast-1', { opacity: 0, y: -110, scale: 0.82, rotationX: -28 },
+  { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.85, ease: M.spring }, A4[0] + 0.1);
+tl.to('.toast-1', {
+  boxShadow: '0 0 0 1px rgba(16,185,129,.4), 0 24px 60px rgba(0,0,0,.5), 0 0 85px rgba(16,185,129,.5)',
+  duration: 0.45, yoyo: true, repeat: 3, ease: 'sine.inOut',
+}, A4[0] + 1.0);
+tl.fromTo('.toast-2', { opacity: 0, y: -110, scale: 0.82, rotationX: -28 },
+  { opacity: 1, y: 0, scale: 1, rotationX: 0, duration: 0.85, ease: M.spring }, A4[0] + 1.9);
+tl.to('.toast-2', {
+  boxShadow: '0 0 0 1px rgba(99,102,241,.45), 0 24px 60px rgba(0,0,0,.5), 0 0 85px rgba(99,102,241,.45)',
+  duration: 0.45, yoyo: true, repeat: 3, ease: 'sine.inOut',
+}, A4[0] + 2.8);
+tl.to('.toast', { y: -74, opacity: 0, duration: 0.55, ease: 'power2.in', stagger: 0.12 }, A4[1] - 0.72);
+tl.set('#act4', { autoAlpha: 0 }, A4[1]);
+
+/* ============ ACT 5 — brand finale (27 → 30s) ============ */
+tl.set('#act5', { autoAlpha: 1 }, A5[0]);
+tl.fromTo('#converge', { scale: 15, opacity: 0.5 },
+  { scale: 0.4, opacity: 0, duration: 1.0, ease: M.soft }, A5[0] + 0.05);
+tl.fromTo(ringC, { strokeDashoffset: RING_LEN }, { strokeDashoffset: 0, duration: 1.0, ease: 'power2.out' }, A5[0] + 0.05);
+tl.from('.finale-logo', { scale: 0.55, opacity: 0, rotation: -10, duration: 0.9, ease: 'back.out(1.6)' }, A5[0] + 0.15);
+tl.from('.finale-word', { opacity: 0, y: 26, letterSpacing: '0.55em', duration: 0.9, ease: M.soft }, A5[0] + 0.5);
+tl.from('.finale-tag', { opacity: 0, y: 16, duration: 0.7, ease: 'power4.out' }, A5[0] + 0.85);
+tl.from('.finale-rule', { scaleX: 0, duration: 0.7, ease: 'power3.out' }, A5[0] + 1.0);
+tl.from('.finale-cta', { opacity: 0, y: 14, scale: 0.9, duration: 0.6, ease: M.spring }, A5[0] + 1.15);
+/* clean fade-out landing exactly at 30.0s */
+tl.to('#fade', { opacity: 1, duration: 0.75, ease: 'power2.in' }, 29.25);
+
+/* ============================================================
+   CONTROL BAR
+   ============================================================ */
+const btnPlay = document.getElementById('btn-play');
+const btnReplay = document.getElementById('btn-replay');
+const btnHide = document.getElementById('btn-hide');
+const icPlay = document.getElementById('ic-play');
+const icPause = document.getElementById('ic-pause');
+const timeEl = document.getElementById('time');
+const scrub = document.getElementById('scrub');
+
+const fmtT = s => `00:${String(Math.min(30, Math.floor(s))).padStart(2, '0')}`;
+
+function setPlayIcon(playing) {
+  icPlay.classList.toggle('hidden', playing);
+  icPause.classList.toggle('hidden', !playing);
+}
+
+function syncUI() {
+  const t = tl.time();
+  timeEl.textContent = `${fmtT(t)} / 00:30`;
+  const p = (t / 30) * 100;
+  scrub.value = t * 10;
+  scrub.style.background =
+    `linear-gradient(90deg, var(--emerald) ${p}%, rgba(255,255,255,.15) ${p}%)`;
+}
+
+function togglePlay() {
+  if (tl.progress() === 1) { tl.restart(); tl.play(); setPlayIcon(true); audioStart(0); return; }
+  if (tl.paused()) { tl.play(); setPlayIcon(true); audioStart(tl.time()); } else { tl.pause(); setPlayIcon(false); stopAudio(); }
+}
+
+btnPlay.addEventListener('click', togglePlay);
+btnReplay.addEventListener('click', () => { tl.restart(); tl.play(); setPlayIcon(true); audioStart(0); });
+scrub.addEventListener('input', () => {
+  tl.pause(); setPlayIcon(false); stopAudio();
+  tl.time(Math.min(30, +scrub.value / 10));
+});
+btnHide.addEventListener('click', () => {
+  const on = document.body.classList.toggle('record');
+  btnHide.textContent = on ? 'Show Controls' : 'Hide Controls (Record Mode)';
+});
+document.getElementById('ctrl-hotspot').addEventListener('mouseenter',
+  () => document.getElementById('controls').classList.add('peek'));
+document.getElementById('controls').addEventListener('mouseleave',
+  () => document.getElementById('controls').classList.remove('peek'));
+
+addEventListener('keydown', e => {
+  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+  if (e.code === 'KeyR')  { tl.restart(); tl.play(); setPlayIcon(true); audioStart(0); }
+});
+
+const btnMute = document.getElementById('btn-mute');
+const icVol = document.getElementById('ic-vol');
+const icMute = document.getElementById('ic-mute');
+btnMute.addEventListener('click', () => {
+  AUDIO.muted = !AUDIO.muted;
+  icVol.classList.toggle('hidden', AUDIO.muted);
+  icMute.classList.toggle('hidden', !AUDIO.muted);
+  if (AUDIO.master) AUDIO.master.gain.value = AUDIO.muted ? 0 : 0.9;
+});
+
+/* ============================================================
+   AUDIO — procedural 30s cinematic mix (no external files).
+   Rendered ONCE at boot into an AudioBuffer via OfflineAudioContext;
+   playback is a BufferSource seeked to tl.time() → frame-perfect sync.
+   Chain: bus → glue compressor → tanh soft-clip → master fade.
+   ============================================================ */
+const AUDIO = { ctx: null, buf: null, master: null, ready: false, muted: false, src: null, building: null };
+
+/* deterministic noise (no Math.random — render is always identical) */
+function rndFactory(seed = 1234567) {
+  let s = seed >>> 0;
+  return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x3fffffff - 1; };
+}
+
+function buildAudio() {
+  if (AUDIO.building) return AUDIO.building;
+  const SR = 48000, DUR = 30;
+  const O = new OfflineAudioContext(2, SR * DUR, SR);
+
+  /* --- master chain --- */
+  const bus = O.createGain(); bus.gain.value = 1;
+  const comp = O.createDynamicsCompressor();
+  comp.threshold.value = -16; comp.knee.value = 24; comp.ratio.value = 3;
+  comp.attack.value = 0.004; comp.release.value = 0.25;
+  const shaper = O.createWaveShaper();
+  const curve = new Float32Array(1024);
+  for (let i = 0; i < 1024; i++) { const x = (i / 1023) * 2 - 1; curve[i] = Math.tanh(1.35 * x) / Math.tanh(1.35); }
+  shaper.curve = curve; shaper.oversample = '2x';
+  bus.connect(comp); comp.connect(shaper); shaper.connect(O.destination);
+  bus.gain.setValueAtTime(0.0001, 0);
+  bus.gain.exponentialRampToValueAtTime(1, 0.12);
+  bus.gain.setValueAtTime(1, 29.0);
+  bus.gain.linearRampToValueAtTime(0.0001, 29.95);
+
+  /* --- pseudo-space: short feedback delay --- */
+  const dly = O.createDelay(0.5); dly.delayTime.value = 0.115;
+  const dlyFb = O.createGain(); dlyFb.gain.value = 0.3;
+  const dlyLp = O.createBiquadFilter(); dlyLp.type = 'lowpass'; dlyLp.frequency.value = 3600;
+  const dlyWet = O.createGain(); dlyWet.gain.value = 0.2;
+  dly.connect(dlyLp); dlyLp.connect(dlyFb); dlyFb.connect(dly); dly.connect(dlyWet); dlyWet.connect(bus);
+
+  const noiseBuf = (() => {
+    const b = O.createBuffer(1, SR * 2, SR); const d = b.getChannelData(0);
+    const rnd = rndFactory(); for (let i = 0; i < d.length; i++) d[i] = rnd();
+    return b;
+  })();
+
+  function tone({ f = 440, f2 = null, type = 'sine', t = 0, dur = 1, g = 0.2, a = 0.01, pan = 0, send = 0, lp = null }) {
+    const o = O.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t);
+    if (f2) o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), t + dur);
+    const gn = O.createGain();
+    gn.gain.setValueAtTime(0.0001, t);
+    gn.gain.linearRampToValueAtTime(g, t + a);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    let n = gn;
+    if (lp) { const lf = O.createBiquadFilter(); lf.type = 'lowpass'; lf.frequency.value = lp; gn.connect(lf); n = lf; }
+    if (pan) { const p = O.createStereoPanner(); p.pan.value = pan; n.connect(p); n = p; }
+    n.connect(bus);
+    if (send > 0) { const sg = O.createGain(); sg.gain.value = send; n.connect(sg); sg.connect(dly); }
+    o.connect(gn); o.start(t); o.stop(t + dur + 0.05);
+  }
+
+  function noiseFx({ t, dur, g = 0.2, type = 'bandpass', f1 = 400, f2 = 2000, q = 1.2, a = 0.08, pan1 = -0.5, pan2 = 0.5, send = 0 }) {
+    const s = O.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
+    const f_ = O.createBiquadFilter(); f_.type = type; f_.Q.value = q;
+    f_.frequency.setValueAtTime(f1, t); f_.frequency.exponentialRampToValueAtTime(Math.max(30, f2), t + dur);
+    const gn = O.createGain();
+    gn.gain.setValueAtTime(0.0001, t); gn.gain.linearRampToValueAtTime(g, t + a);
+    gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const p = O.createStereoPanner(); p.pan.setValueAtTime(pan1, t); p.pan.linearRampToValueAtTime(pan2, t + dur);
+    s.connect(f_); f_.connect(gn); gn.connect(p); p.connect(bus);
+    if (send) { const sg = O.createGain(); sg.gain.value = send; p.connect(sg); sg.connect(dly); }
+    s.start(t); s.stop(t + dur + 0.05);
+  }
+
+  /* foley impact: sub body + click transient + air tail (repo AURA V2 recipe) */
+  function impact(t, g = 0.5) {
+    tone({ f: 62, f2: 36, t, dur: 1.1, g, a: 0.004 });
+    noiseFx({ t, dur: 0.09, g: g * 0.5, type: 'highpass', f1: 1800, f2: 1800, q: 0.7, a: 0.002 });
+    noiseFx({ t, dur: 0.7, g: g * 0.22, type: 'lowpass', f1: 900, f2: 160, q: 0.8, a: 0.004, send: 0.3 });
+  }
+
+  function shimmer(t, dur = 1.3) {
+    noiseFx({ t, dur, g: 0.035, type: 'highpass', f1: 5200, f2: 7000, a: 0.35, send: 0.6 });
+    [2093, 2637, 3136].forEach((f, i) =>
+      tone({ f, t: t + 0.12 * i, dur: 0.8, g: 0.012, a: 0.01, send: 0.7, pan: (i - 1) * 0.4 }));
+  }
+
+  function ding(t, base) {
+    tone({ f: base, t, dur: 1.1, g: 0.09, a: 0.004, send: 0.6 });
+    tone({ f: base * 1.5, t: t + 0.02, dur: 1.0, g: 0.06, a: 0.004, send: 0.6 });
+  }
+
+  /* --- sub drone: 55Hz breathing, whole 30s --- */
+  (() => {
+    const o = O.createOscillator(); o.type = 'sine'; o.frequency.value = 55;
+    const o2 = O.createOscillator(); o2.type = 'sine'; o2.frequency.value = 55.6;
+    const g = O.createGain(); g.gain.value = 0.085;
+    const lp = O.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 160;
+    const lfo = O.createOscillator(); lfo.frequency.value = 0.12;
+    const lg = O.createGain(); lg.gain.value = 0.03;
+    lfo.connect(lg); lg.connect(g.gain);
+    o.connect(g); o2.connect(g); g.connect(lp); lp.connect(bus);
+    [o, o2, lfo].forEach(x => { x.start(0); x.stop(DUR); });
+  })();
+
+  /* --- pad progression: Cm / Abmaj7 / Bb / Eb / Ab / Cm(add9) --- */
+  const CH = {
+    cm:  [130.81, 155.56, 196.00, 293.66],
+    ab:  [103.83, 130.81, 155.56, 196.00],
+    bb:  [116.54, 146.83, 174.61, 233.08],
+    eb:  [155.56, 196.00, 233.08, 293.66],
+    cm9: [65.41, 130.81, 155.56, 196.00, 293.66],
+  };
+  [[0, 5.2, 'cm', 0.030], [5, 8.2, 'ab', 0.045], [13, 4.5, 'bb', 0.045],
+   [17.5, 4.7, 'eb', 0.045], [22.2, 4.8, 'ab', 0.040], [27, 2.9, 'cm9', 0.055]]
+  .forEach(([t, d, name, g]) => {
+    CH[name].forEach((f, i) => {
+      [-4, 4].forEach(det => {
+        const o = O.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.detune.value = det;
+        const gn = O.createGain();
+        gn.gain.setValueAtTime(0.0001, t);
+        gn.gain.linearRampToValueAtTime(g, t + 1.1);
+        gn.gain.setValueAtTime(g, t + Math.max(1.2, d - 1.2));
+        gn.gain.linearRampToValueAtTime(0.0001, t + d);
+        const lp = O.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1100;
+        const p = O.createStereoPanner(); p.pan.value = (i % 2 ? 0.3 : -0.3);
+        o.connect(gn); gn.connect(lp); lp.connect(p); p.connect(bus);
+        const sg = O.createGain(); sg.gain.value = 0.5; p.connect(sg); sg.connect(dly);
+        o.start(t); o.stop(t + d + 0.05);
+      });
+    });
+  });
+
+  /* ============ score — LEAN: only event-synced sounds ============ */
+  /* ACT 1 */
+  tone({ f: 1568, t: 0.55, dur: 0.09, g: 0.05, a: 0.002, send: 0.5 });           /* hook line 1 reveal */
+  tone({ f: 2093, t: 0.71, dur: 0.09, g: 0.05, a: 0.002, send: 0.5 });           /* hook line 2 reveal */
+  noiseFx({ t: 4.35, dur: 0.7, g: 0.06, f1: 1800, f2: 300, a: 0.05 });           /* hook exit */
+
+  /* ACT 2 */
+  impact(5.0, 0.5);                                                             /* scene boundary */
+  noiseFx({ t: 5.15, dur: 1.1, g: 0.10, f1: 240, f2: 2600, a: 0.25, pan1: -0.55, pan2: 0.5, send: 0.3 }); /* card rotate-in */
+  shimmer(5.95);                                                                /* first specular sweep */
+  tone({ f: 520, f2: 1040, t: 8.85, dur: 0.12, g: 0.05, a: 0.003, send: 0.3 });  /* sparkline dot pop */
+  noiseFx({ t: 12.4, dur: 0.6, g: 0.06, f1: 2000, f2: 260, a: 0.06, pan1: 0.5, pan2: -0.5 }); /* act2 exit */
+
+  /* ACT 3 */
+  impact(13.0, 0.42);
+  [783.99, 987.77, 1174.66].forEach((f, i) => {                                 /* 3 feature taps, stagger 0.3s */
+    const t = 13.15 + i * 0.3;
+    tone({ f, t, dur: 0.14, g: 0.05, a: 0.003, send: 0.5, pan: (i - 1) * 0.35 });
+    noiseFx({ t, dur: 0.22, g: 0.035, f1: 900, f2: 2800, a: 0.01 });
+  });
+
+  /* ACT 4 */
+  noiseFx({ t: 20.6, dur: 1.4, g: 0.10, f1: 220, f2: 3800, q: 1.6, a: 1.1, pan1: -0.4, pan2: 0.4 }); /* riser */
+  tone({ f: 150, f2: 880, type: 'sawtooth', t: 20.6, dur: 1.4, g: 0.05, a: 1.0, lp: 2000 });
+  impact(22.0, 0.5);
+  ding(22.1, 1046.5);                                                           /* "+$1,250 Received" chime */
+  ding(23.8, 880);                                                              /* "Payment Sent ✓" chime */
+  tone({ f: 1318.5, t: 23.9, dur: 0.5, g: 0.05, a: 0.004, send: 0.6 });
+  noiseFx({ t: 26.2, dur: 0.55, g: 0.055, f1: 2200, f2: 300, a: 0.05, pan1: 0.45, pan2: -0.45 }); /* toasts exit */
+
+  /* ACT 5 */
+  impact(27.02, 0.55);
+  tone({ f: 120, f2: 42, t: 27.05, dur: 1.6, g: 0.28, a: 0.006 });               /* logo boom */
+  [523.25, 622.25, 783.99, 1046.5].forEach((f, i) =>                            /* resolve bells */
+    tone({ f, t: 27.4 + i * 0.09, dur: 1.1, g: 0.03, a: 0.008, send: 0.7, pan: (i - 1.5) * 0.3 }));
+  shimmer(27.6, 1.5);
+
+  AUDIO.building = O.startRendering().then(buf => { AUDIO.buf = buf; AUDIO.ready = true; });
+  return AUDIO.building;
+}
+
+function ensureAudio() {
+  if (!AUDIO.ctx) {
+    AUDIO.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    AUDIO.master = AUDIO.ctx.createGain();
+    AUDIO.master.gain.value = AUDIO.muted ? 0 : 0.9;
+    AUDIO.master.connect(AUDIO.ctx.destination);
+  }
+  return AUDIO.ctx.state === 'suspended' ? AUDIO.ctx.resume() : Promise.resolve();
+}
+
+function startAudio(offset) {
+  if (!AUDIO.ready || !AUDIO.ctx) return;
+  stopAudio();
+  if (AUDIO.muted) return;
+  const src = AUDIO.ctx.createBufferSource();
+  src.buffer = AUDIO.buf;
+  src.connect(AUDIO.master);
+  const off = Math.min(29.99, Math.max(0, offset));
+  src.start(0, off);
+  AUDIO.src = src;
+  AUDIO.startedAt = AUDIO.ctx.currentTime;
+  AUDIO.startedOffset = off;
+}
+
+function stopAudio() { if (AUDIO.src) { try { AUDIO.src.stop(); } catch (e) {} AUDIO.src = null; } }
+
+function audioStart(offset) {
+  ensureAudio()
+    .then(() => AUDIO.building)
+    .then(() => { if (AUDIO.ready && !tl.paused()) startAudio(offset); })
+    .catch(() => {});
+}
+
+/* drift watchdog: rAF stutter must never desync sound from picture */
+setInterval(() => {
+  if (!AUDIO.src || tl.paused() || !AUDIO.ctx) return;
+  const elapsed = AUDIO.ctx.currentTime - AUDIO.startedAt + AUDIO.startedOffset;
+  if (Math.abs(elapsed - tl.time()) > 0.08) startAudio(tl.time());
+}, 1000);
+
+/* hidden tab freezes rAF → pause picture+sound together, resume in sync */
+let wasPlaying = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    wasPlaying = !tl.paused() && tl.progress() < 1;
+    if (wasPlaying) { tl.pause(); setPlayIcon(false); stopAudio(); }
+  } else if (wasPlaying) {
+    wasPlaying = false;
+    tl.play(); setPlayIcon(true); audioStart(tl.time());
+  }
+});
+
+buildAudio();
+
+/* expose for console debugging; optional ?t= deep-link for QC */
+window.__tl = tl;
+window.__audio = AUDIO;
+tl.pause(0); syncUI(); setPlayIcon(false);
+const t0 = parseFloat(new URLSearchParams(location.search).get('t') || '0');
+if (t0 > 0) tl.time(Math.min(t0, 30));
+</script>
+</body>
+</html>
