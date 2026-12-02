@@ -1,0 +1,65 @@
+﻿[
+    {
+        "id":  "demo01-productreveal",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  362,
+        "pngKB":  202
+    },
+    {
+        "id":  "demo02-logoreveal",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  134,
+        "pngKB":  123
+    },
+    {
+        "id":  "demo03-kinetictype",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  145,
+        "pngKB":  156
+    },
+    {
+        "id":  "demo04-liquidtransition",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  231,
+        "pngKB":  80
+    },
+    {
+        "id":  "demo05-smartphoneshowcase",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  397,
+        "pngKB":  133
+    },
+    {
+        "id":  "demo06-saaspromo",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  102,
+        "pngKB":  149
+    },
+    {
+        "id":  "demo07-particlelogo",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  206,
+        "pngKB":  143
+    },
+    {
+        "id":  "demo08-premiumtechad",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  212,
+        "pngKB":  152
+    },
+    {
+        "id":  "demo09-apppromo",
+        "res":  "1080x1920",
+        "fps":  "30",
+        "mp4KB":  477,
+        "pngKB":  257
+    }
+]

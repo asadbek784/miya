@@ -1,0 +1,22 @@
+{
+  "name": "teynex-artifact-vault-demos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Isolated Remotion demo renders for TEYNEX ArtifactVault. NOT the main App.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "render:all": "node render-all.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "@remotion/transitions": "^4.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": { "node": ">=20" }
+}

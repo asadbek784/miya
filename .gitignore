@@ -1,0 +1,32 @@
+# ===== TEYNEX MIYA repo — push qilinmaydigan narsalar =====
+
+# Asosiy ilova va zaxiralar (katta, alohida loyiha)
+/App/
+/App_backup_*/
+/FirstVideo/
+
+# Katta media fayllar (videolar) — faqat lokal qoladi
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.zip
+
+# O'rnatilgan paketlar va keshlar
+node_modules/
+.cache/
+.remotion/
+*.log
+
+# _sources — tashqi repo clone'lari (SOURCES.md bo'yicha qayta olinadi)
+_sources/
+
+# Tizim fayllari
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# AI session / editor fayllari
+*.opencode
+.opencode/
